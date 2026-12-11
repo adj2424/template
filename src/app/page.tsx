@@ -1,0 +1,171 @@
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+import { MapPinIcon } from "@phosphor-icons/react/dist/ssr/MapPin";
+import { PhoneIcon } from "@phosphor-icons/react/dist/ssr/Phone";
+import Image from "next/image";
+import Link from "next/link";
+import { ButtonLink } from "@/components/ButtonLink";
+import { DishCard } from "@/components/DishCard";
+import { GalleryGrid } from "@/components/GalleryGrid";
+import { JsonLd } from "@/components/JsonLd";
+import { PageHero } from "@/components/PageHero";
+import { ReviewList } from "@/components/ReviewList";
+import { Section, SectionHeading } from "@/components/Section";
+import { restaurant } from "@/content/restaurant";
+import { summarizeHours } from "@/lib/format";
+import { restaurantJsonLd } from "@/lib/schema";
+import { directionsUrl, fullAddress } from "@/lib/site";
+
+const featuredDishes = restaurant.menu
+  .flatMap((section) => section.items)
+  .filter((item) => item.featured && item.photo)
+  .slice(0, 3);
+
+const hoursSummary = summarizeHours(restaurant.hours);
+
+export default function HomePage() {
+  return (
+    <>
+      <JsonLd data={restaurantJsonLd()} />
+
+      <PageHero
+        size="large"
+        preload
+        eyebrow={restaurant.tagline}
+        title={restaurant.name}
+        lead={restaurant.description}
+        photo={restaurant.photos.hero}
+      >
+        <ButtonLink href="/menu" variant="accent">
+          View the menu
+          <ArrowRightIcon aria-hidden="true" size={20} weight="bold" />
+        </ButtonLink>
+        <ButtonLink
+          href={`tel:${restaurant.phoneHref}`}
+          variant="outline-light"
+        >
+          <PhoneIcon aria-hidden="true" size={20} />
+          Call us
+        </ButtonLink>
+      </PageHero>
+
+      <Section labelledBy="intro-heading">
+        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+          <div>
+            <SectionHeading
+              id="intro-heading"
+              eyebrow="Welcome"
+              title={restaurant.intro.heading}
+              lead={restaurant.intro.body}
+            />
+            <Link
+              href="/about"
+              className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-accent underline-offset-4 hover:underline"
+            >
+              Read our story
+              <ArrowRightIcon aria-hidden="true" size={18} weight="bold" />
+            </Link>
+          </div>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+            <Image
+              src={restaurant.photos.intro.src}
+              alt={restaurant.photos.intro.alt}
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </Section>
+
+      <Section labelledBy="dishes-heading" tone="muted">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHeading
+            id="dishes-heading"
+            eyebrow="From the kitchen"
+            title="What we're cooking now"
+            lead="A few favorites from this season's menu."
+          />
+          <ButtonLink href="/menu" variant="outline">
+            See the full menu
+          </ButtonLink>
+        </div>
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredDishes.map((item) => (
+            <li key={item.name}>
+              <DishCard item={item} />
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section labelledBy="reviews-heading" tone="primary">
+        <SectionHeading
+          id="reviews-heading"
+          eyebrow="Kind words"
+          title="What our neighbors say"
+          onDark
+        />
+        <div className="mt-12">
+          <ReviewList reviews={restaurant.reviews} />
+        </div>
+      </Section>
+
+      <Section labelledBy="gallery-heading">
+        <SectionHeading
+          id="gallery-heading"
+          eyebrow="Inside"
+          title="Come as you are"
+          lead={restaurant.galleryIntro}
+        />
+        <div className="mt-12">
+          <GalleryGrid photos={restaurant.photos.gallery} />
+        </div>
+      </Section>
+
+      <Section labelledBy="visit-heading" tone="muted">
+        <div className="grid gap-10 md:grid-cols-2 md:gap-16">
+          <div>
+            <SectionHeading
+              id="visit-heading"
+              eyebrow="Visit"
+              title={`Find us at ${restaurant.address.street}`}
+              lead={restaurant.hoursNote}
+            />
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href={directionsUrl} variant="primary">
+                <MapPinIcon aria-hidden="true" size={20} />
+                Get directions
+              </ButtonLink>
+              <ButtonLink href="/visit" variant="outline">
+                Parking &amp; details
+              </ButtonLink>
+            </div>
+          </div>
+          <div className="rounded-2xl bg-card p-7">
+            <h3 className="font-display text-2xl">Hours</h3>
+            <dl className="mt-4 divide-y divide-border">
+              {hoursSummary.map((row) => (
+                <div key={row.days} className="flex justify-between gap-6 py-3">
+                  <dt className="font-semibold">{row.days}</dt>
+                  <dd className="text-right text-muted-foreground">
+                    {row.hours}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-6 border-t border-border pt-4">
+              <span className="font-semibold">{fullAddress}</span>
+              <br />
+              <a
+                href={`tel:${restaurant.phoneHref}`}
+                className="text-accent underline-offset-4 hover:underline"
+              >
+                {restaurant.phone}
+              </a>
+            </p>
+          </div>
+        </div>
+      </Section>
+    </>
+  );
+}
