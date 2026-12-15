@@ -100,8 +100,10 @@ export function EventInquiryForm({
       .filter(Boolean)
       .join(" ") || undefined;
 
+  // One wrapper, so the status region and the form share a single cell of the
+  // page's grid. As siblings, the empty status region takes the wide column.
   return (
-    <>
+    <div>
       {confirmation}
       {state.status === "success" ? null : (
         <form
@@ -315,7 +317,7 @@ export function EventInquiryForm({
           </div>
         </form>
       )}
-    </>
+    </div>
   );
 }
 

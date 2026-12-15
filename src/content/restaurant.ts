@@ -102,16 +102,17 @@ export const restaurant: Restaurant = {
   ],
 
   address: {
-    street: "418 Elm Street",
-    city: "Portland",
-    region: "OR",
-    postalCode: "97214",
+    street: "123 Main Street",
+    city: "Your City",
+    region: "ST",
+    postalCode: "00000",
     country: "US",
   },
-  mapQuery: "418 Elm Street, Portland, OR 97214",
-  phone: "(503) 555-0142",
-  phoneHref: "+15035550142",
-  email: "hello@hearthandelm.example",
+  // Not the placeholder address: Google matches that to unrelated real businesses.
+  mapQuery: "United States",
+  phone: "(123) 456-7890",
+  phoneHref: "+11234567890",
+  email: "hello@example.com",
 
   hours: [
     { day: "Monday", periods: [] },
@@ -120,13 +121,7 @@ export const restaurant: Restaurant = {
     { day: "Thursday", periods: [{ opens: "17:00", closes: "22:00" }] },
     { day: "Friday", periods: [{ opens: "17:00", closes: "23:00" }] },
     { day: "Saturday", periods: [{ opens: "17:00", closes: "23:00" }] },
-    {
-      day: "Sunday",
-      periods: [
-        { opens: "10:00", closes: "14:00", label: "Brunch" },
-        { opens: "17:00", closes: "21:00", label: "Dinner" },
-      ],
-    },
+    { day: "Sunday", periods: [{ opens: "10:00", closes: "21:00" }] },
   ],
   hoursNote:
     "Walk-ins welcome. The bar serves the full menu, and we keep it first-come, first-served.",
@@ -134,7 +129,7 @@ export const restaurant: Restaurant = {
   visitNotes: [
     {
       title: "Parking",
-      body: "Free street parking on Elm and 12th after 6 pm. There's a paid lot half a block north, and bike racks right out front.",
+      body: "Free street parking on Main Street after 6 pm. There's a paid lot half a block north, and bike racks right out front.",
     },
     {
       title: "Accessibility",
@@ -470,8 +465,9 @@ export const restaurant: Restaurant = {
     onAccent: "#FFFFFF",
   },
 
+  demoNotice: "Demo site: not a real restaurant",
   demoCredit: {
-    name: "Your Studio",
-    href: "mailto:hello@example.com",
+    name: "Alan Jiang",
+    href: "https://www.alanjiang.xyz/",
   },
 };

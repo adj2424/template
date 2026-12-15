@@ -9,7 +9,7 @@ export function MenuSectionList({ section }: { section: MenuSection }) {
     <section
       id={section.id}
       aria-labelledby={headingId}
-      className="scroll-mt-28"
+      className="scroll-mt-10"
     >
       <div className="border-b-2 border-primary pb-3">
         <h2 id={headingId} className="font-display text-3xl">
@@ -22,12 +22,8 @@ export function MenuSectionList({ section }: { section: MenuSection }) {
       <ul className="divide-y divide-border">
         {section.items.map((item) => (
           <li key={item.name} className="grid gap-2 py-5">
-            <div className="flex items-baseline gap-3">
+            <div className="flex items-baseline justify-between gap-3">
               <h3 className="text-lg font-semibold">{item.name}</h3>
-              <span
-                aria-hidden="true"
-                className="min-w-6 flex-1 translate-y-[-0.3em] border-b border-dotted border-border"
-              />
               <p className="font-semibold tabular-nums">
                 {formatPrice(item.price)}
               </p>

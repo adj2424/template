@@ -148,5 +148,7 @@ export type Restaurant = {
     maxGuests: number;
   };
   colors: BrandColors;
+  /** Bar at the bottom of the screen on every page. Remove it when the site goes live for a real client. */
+  demoNotice?: string;
   demoCredit: DemoCredit;
 };

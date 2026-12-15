@@ -27,6 +27,7 @@ All restaurant content lives in one file, the **restaurant config**: [`src/conte
 6. **Colors.** Edit `colors`. Keep every text/background pair at a contrast ratio of at least 4.5:1 (check with any WCAG contrast checker).
 7. **Private events.** Edit `events` (spaces, packages, event types, max guests).
 8. **Your credit.** Set `demoCredit` to your name or studio and a contact link. It appears in the footer of every page.
+9. **Demo notice.** Edit `demoNotice`, the bar at the bottom of the screen on every page, or remove it when the site goes live for a real client.
 
 The fonts (Playfair Display and Karla) are set in [`src/app/layout.tsx`](src/app/layout.tsx) if a prospect's brand needs different ones.
 

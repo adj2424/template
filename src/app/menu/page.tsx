@@ -34,7 +34,7 @@ export default function MenuPage() {
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
-                    className="flex min-h-11 items-center rounded-full border border-border bg-card px-4 font-semibold transition-colors duration-200 hover:border-primary lg:border-transparent lg:bg-transparent lg:px-0 lg:hover:text-accent"
+                    className="flex min-h-11 items-center rounded-full border border-border bg-card px-4 font-semibold transition-colors duration-200 max-lg:hover:border-primary lg:-mx-4 lg:border-transparent lg:bg-transparent lg:hover:bg-muted"
                   >
                     {section.title}
                   </a>

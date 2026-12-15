@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { CSSProperties } from "react";
 import { Karla, Playfair_Display } from "next/font/google";
+import { DemoNotice } from "@/components/DemoNotice";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { restaurant } from "@/content/restaurant";
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${karla.variable} ${playfair.variable}`}
       style={brandColorVars}
     >
@@ -82,6 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <DemoNotice />
       </body>
     </html>
   );

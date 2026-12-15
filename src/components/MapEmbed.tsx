@@ -7,10 +7,10 @@ export function MapEmbed() {
     <div className="overflow-hidden rounded-2xl border border-border bg-muted">
       <iframe
         src={mapEmbedUrl}
-        title={`Map showing ${restaurant.name} at ${restaurant.mapQuery}`}
+        title={`Map of ${restaurant.mapQuery}`}
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
-        className="aspect-[4/3] w-full md:aspect-[16/10]"
+        className="block aspect-[4/3] w-full md:aspect-[16/10] lg:aspect-auto lg:h-full"
       />
     </div>
   );

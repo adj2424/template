@@ -47,9 +47,15 @@
     outline-offset: 3px;
   }
 
-  /* Anchored sections and focused fields land below the sticky header. */
+  /*
+   * Anchored sections and focused fields land below the sticky header. Keep this
+   * no taller than the header (h-18): any more and Next.js thinks a new page's
+   * content is hidden, and scrolls down to it instead of staying at the top.
+   */
   html {
-    scroll-padding-top: 6rem;
+    scroll-padding-top: --spacing(18);
+    /* Keeps focused links and fields clear of the demo notice. */
+    scroll-padding-bottom: --spacing(12);
   }
 
   a,
