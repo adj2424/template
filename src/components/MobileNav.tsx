@@ -65,7 +65,7 @@ export function MobileNav({
             orientation="vertical"
             onNavigate={() => setOpen(false)}
           />
-          <DemoNoticeButton className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 font-semibold text-on-primary">
+          <DemoNoticeButton className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 font-semibold text-on-primary transition-colors duration-200 hover:bg-primary/90">
             <PhoneIcon aria-hidden="true" size={20} />
             Call {phone}
           </DemoNoticeButton>

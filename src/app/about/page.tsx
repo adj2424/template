@@ -39,7 +39,7 @@ export default function AboutPage() {
               alt={restaurant.photos.chef.alt}
               fill
               sizes="(min-width: 1024px) 24rem, (min-width: 768px) 20rem, 100vw"
-              className="object-cover"
+              className="object-cover transition-transform duration-500 motion-safe:hover:scale-[1.03]"
             />
           </div>
         </div>

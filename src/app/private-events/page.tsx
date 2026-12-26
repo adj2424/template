@@ -112,8 +112,8 @@ export default function PrivateEventsPage() {
             />
             <p className="mt-6 text-muted-foreground">
               Prefer to talk it through? Call{" "}
-              <DemoNoticeButton className="font-semibold text-accent underline-offset-4 hover:underline">
-                {restaurant.phone}
+              <DemoNoticeButton className="font-semibold text-accent">
+                <span className="link-underline">{restaurant.phone}</span>
               </DemoNoticeButton>
               .
             </p>

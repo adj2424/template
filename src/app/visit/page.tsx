@@ -52,8 +52,8 @@ export default function VisitPage() {
                     size={24}
                     className="mt-0.5 shrink-0 text-accent"
                   />
-                  <DemoNoticeButton className="underline-offset-4 hover:underline">
-                    {restaurant.phone}
+                  <DemoNoticeButton>
+                    <span className="link-underline">{restaurant.phone}</span>
                   </DemoNoticeButton>
                 </li>
                 <li className="flex gap-3">
@@ -62,8 +62,8 @@ export default function VisitPage() {
                     size={24}
                     className="mt-0.5 shrink-0 text-accent"
                   />
-                  <DemoNoticeButton className="text-left break-all underline-offset-4 hover:underline">
-                    {restaurant.email}
+                  <DemoNoticeButton className="text-left break-all">
+                    <span className="link-underline">{restaurant.email}</span>
                   </DemoNoticeButton>
                 </li>
               </ul>

@@ -92,7 +92,7 @@ export function DemoNoticeProvider({
             {explanations[reason]}. You can reach us at{" "}
             <a
               href={`mailto:${credit.email}`}
-              className="underline underline-offset-4 hover:text-foreground"
+              className="underline underline-offset-4 transition-colors duration-200 hover:text-foreground"
             >
               {credit.email}
             </a>

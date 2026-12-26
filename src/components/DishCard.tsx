@@ -6,7 +6,7 @@ import { DietaryTags } from "./DietaryTags";
 /** A featured dish with its photo, for the home page. */
 export function DishCard({ item }: { item: MenuItem }) {
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card">
       {item.photo ? (
         <div className="relative aspect-[4/3] overflow-hidden">
           <Image
@@ -14,7 +14,7 @@ export function DishCard({ item }: { item: MenuItem }) {
             alt={item.photo.alt}
             fill
             sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
-            className="object-cover"
+            className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
           />
         </div>
       ) : null}

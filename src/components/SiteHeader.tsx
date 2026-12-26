@@ -11,7 +11,7 @@ export function SiteHeader() {
       <Container className="relative flex h-18 items-center justify-between gap-4">
         <Link
           href="/"
-          className="font-display text-2xl leading-none whitespace-nowrap sm:text-[1.7rem]"
+          className="font-display text-2xl leading-none whitespace-nowrap transition-colors duration-200 hover:text-accent sm:text-[1.7rem]"
         >
           {restaurant.name}
           <span className="sr-only">, home</span>

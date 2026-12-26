@@ -21,6 +21,30 @@
   --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
 }
 
+/*
+ * An underline that grows outward from the center when the link around it is
+ * hovered. Put it on a span holding just the link's text: buttons can't wrap
+ * like text, but a span inside one can, and each wrapped line gets its own
+ * underline.
+ */
+@utility link-underline {
+  padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) no-repeat center
+    bottom / 0 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-size 300ms ease-out;
+  }
+
+  @media (hover: hover) {
+    :is(a, button):hover > & {
+      background-size: 100% 1px;
+    }
+  }
+}
+
 @layer base {
   @media (prefers-reduced-motion: no-preference) {
     html {

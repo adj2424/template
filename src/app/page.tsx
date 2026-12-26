@@ -39,7 +39,12 @@ export default function HomePage() {
       >
         <ButtonLink href="/menu" variant="accent">
           View the menu
-          <ArrowRightIcon aria-hidden="true" size={20} weight="bold" />
+          <ArrowRightIcon
+            aria-hidden="true"
+            size={20}
+            weight="bold"
+            className="transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+          />
         </ButtonLink>
         <DemoNoticeButton className={buttonClasses("outline-light")}>
           <PhoneIcon aria-hidden="true" size={20} />
@@ -58,10 +63,15 @@ export default function HomePage() {
             />
             <Link
               href="/about"
-              className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-accent underline-offset-4 hover:underline"
+              className="group mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-accent"
             >
-              Read our story
-              <ArrowRightIcon aria-hidden="true" size={18} weight="bold" />
+              <span className="link-underline">Read our story</span>
+              <ArrowRightIcon
+                aria-hidden="true"
+                size={18}
+                weight="bold"
+                className="transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+              />
             </Link>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
@@ -70,7 +80,7 @@ export default function HomePage() {
               alt={restaurant.photos.intro.alt}
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover"
+              className="object-cover transition-transform duration-500 motion-safe:hover:scale-[1.03]"
             />
           </div>
         </div>
@@ -155,8 +165,8 @@ export default function HomePage() {
             <p className="mt-6 border-t border-border pt-4">
               <span className="font-semibold">{fullAddress}</span>
               <br />
-              <DemoNoticeButton className="text-accent underline-offset-4 hover:underline">
-                {restaurant.phone}
+              <DemoNoticeButton className="text-accent">
+                <span className="link-underline">{restaurant.phone}</span>
               </DemoNoticeButton>
             </p>
           </div>

@@ -21,14 +21,14 @@ export function SiteFooter() {
             Find us
           </h2>
           <address className="mt-3 space-y-1 not-italic">
-            <DemoNoticeButton className="block text-left underline-offset-4 hover:underline">
-              {fullAddress}
+            <DemoNoticeButton className="block text-left">
+              <span className="link-underline">{fullAddress}</span>
             </DemoNoticeButton>
-            <DemoNoticeButton className="block text-left underline-offset-4 hover:underline">
-              {restaurant.phone}
+            <DemoNoticeButton className="block text-left">
+              <span className="link-underline">{restaurant.phone}</span>
             </DemoNoticeButton>
-            <DemoNoticeButton className="block text-left break-all underline-offset-4 hover:underline">
-              {restaurant.email}
+            <DemoNoticeButton className="block text-left break-all">
+              <span className="link-underline">{restaurant.email}</span>
             </DemoNoticeButton>
           </address>
         </div>
@@ -54,11 +54,8 @@ export function SiteFooter() {
           <ul className="mt-3 space-y-1">
             {navItems.map((item) => (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="underline-offset-4 hover:underline"
-                >
-                  {item.label}
+                <Link href={item.href}>
+                  <span className="link-underline">{item.label}</span>
                 </Link>
               </li>
             ))}
@@ -74,9 +71,11 @@ export function SiteFooter() {
               href={restaurant.demoCredit.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-display text-lg text-on-primary underline-offset-4 hover:underline"
+              className="font-display text-lg text-on-primary"
             >
-              {restaurant.demoCredit.name}
+              <span className="link-underline">
+                {restaurant.demoCredit.name}
+              </span>
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </p>

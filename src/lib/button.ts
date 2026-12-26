@@ -14,7 +14,7 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const base =
-  "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors duration-200";
+  "group inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors duration-200";
 
 /** Classes for a pill-shaped button, shared by links and real buttons. */
 export function buttonClasses(variant: ButtonVariant) {
