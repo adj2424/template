@@ -5,17 +5,16 @@ import { PhoneIcon } from "@phosphor-icons/react/dist/ssr/Phone";
 import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { NavItem } from "@/lib/site";
+import { DemoNoticeButton } from "./DemoNotice";
 import { NavLinks } from "./NavLinks";
 
 /** Menu button and drop-down panel for small screens. */
 export function MobileNav({
   items,
   phone,
-  phoneHref,
 }: {
   items: NavItem[];
   phone: string;
-  phoneHref: string;
 }) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
@@ -27,7 +26,8 @@ export function MobileNav({
   useEffect(() => {
     if (!open) return;
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
+      // Escape in the demo notice closes only the notice, not this panel too.
+      if (event.key === "Escape" && !document.querySelector("dialog[open]")) {
         setOpen(false);
         buttonRef.current?.focus();
       }
@@ -65,13 +65,10 @@ export function MobileNav({
             orientation="vertical"
             onNavigate={() => setOpen(false)}
           />
-          <a
-            href={`tel:${phoneHref}`}
-            className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 font-semibold text-on-primary"
-          >
+          <DemoNoticeButton className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 font-semibold text-on-primary">
             <PhoneIcon aria-hidden="true" size={20} />
             Call {phone}
-          </a>
+          </DemoNoticeButton>
         </nav>
       </div>
     </div>

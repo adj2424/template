@@ -465,9 +465,9 @@ export const restaurant: Restaurant = {
     onAccent: "#FFFFFF",
   },
 
-  demoNotice: "Demo site: not a real restaurant",
   demoCredit: {
     name: "Alan Jiang",
     href: "https://www.alanjiang.xyz/",
+    email: "adj2424@gmail.com",
   },
 };

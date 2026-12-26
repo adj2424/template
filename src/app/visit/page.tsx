@@ -2,15 +2,16 @@ import { EnvelopeIcon } from "@phosphor-icons/react/dist/ssr/Envelope";
 import { MapPinIcon } from "@phosphor-icons/react/dist/ssr/MapPin";
 import { PhoneIcon } from "@phosphor-icons/react/dist/ssr/Phone";
 import type { Metadata } from "next";
-import { ButtonLink } from "@/components/ButtonLink";
+import { DemoNoticeButton } from "@/components/DemoNotice";
 import { HoursList } from "@/components/HoursList";
 import { JsonLd } from "@/components/JsonLd";
 import { MapEmbed } from "@/components/MapEmbed";
 import { PageHero } from "@/components/PageHero";
 import { Section, SectionHeading } from "@/components/Section";
 import { restaurant } from "@/content/restaurant";
+import { buttonClasses } from "@/lib/button";
 import { restaurantJsonLd } from "@/lib/schema";
-import { directionsUrl, fullAddress } from "@/lib/site";
+import { fullAddress } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Visit",
@@ -51,12 +52,9 @@ export default function VisitPage() {
                     size={24}
                     className="mt-0.5 shrink-0 text-accent"
                   />
-                  <a
-                    href={`tel:${restaurant.phoneHref}`}
-                    className="underline-offset-4 hover:underline"
-                  >
+                  <DemoNoticeButton className="underline-offset-4 hover:underline">
                     {restaurant.phone}
-                  </a>
+                  </DemoNoticeButton>
                 </li>
                 <li className="flex gap-3">
                   <EnvelopeIcon
@@ -64,24 +62,18 @@ export default function VisitPage() {
                     size={24}
                     className="mt-0.5 shrink-0 text-accent"
                   />
-                  <a
-                    href={`mailto:${restaurant.email}`}
-                    className="break-all underline-offset-4 hover:underline"
-                  >
+                  <DemoNoticeButton className="text-left break-all underline-offset-4 hover:underline">
                     {restaurant.email}
-                  </a>
+                  </DemoNoticeButton>
                 </li>
               </ul>
               <div className="mt-6 flex flex-wrap gap-3">
-                <ButtonLink href={directionsUrl} variant="accent">
+                <DemoNoticeButton className={buttonClasses("accent")}>
                   Get directions
-                </ButtonLink>
-                <ButtonLink
-                  href={`tel:${restaurant.phoneHref}`}
-                  variant="outline"
-                >
+                </DemoNoticeButton>
+                <DemoNoticeButton className={buttonClasses("outline")}>
                   Call us
-                </ButtonLink>
+                </DemoNoticeButton>
               </div>
             </div>
 

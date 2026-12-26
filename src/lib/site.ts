@@ -20,10 +20,6 @@ const { street, city, region, postalCode } = restaurant.address;
 
 export const fullAddress = `${street}, ${city}, ${region} ${postalCode}`;
 
-export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-  restaurant.mapQuery,
-)}`;
-
 export const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(
   restaurant.mapQuery,
 )}&output=embed`;

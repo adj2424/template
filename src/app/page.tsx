@@ -4,6 +4,7 @@ import { PhoneIcon } from "@phosphor-icons/react/dist/ssr/Phone";
 import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ButtonLink";
+import { DemoNoticeButton } from "@/components/DemoNotice";
 import { DishCard } from "@/components/DishCard";
 import { GalleryGrid } from "@/components/GalleryGrid";
 import { JsonLd } from "@/components/JsonLd";
@@ -11,9 +12,10 @@ import { PageHero } from "@/components/PageHero";
 import { ReviewList } from "@/components/ReviewList";
 import { Section, SectionHeading } from "@/components/Section";
 import { restaurant } from "@/content/restaurant";
+import { buttonClasses } from "@/lib/button";
 import { summarizeHours } from "@/lib/format";
 import { restaurantJsonLd } from "@/lib/schema";
-import { directionsUrl, fullAddress } from "@/lib/site";
+import { fullAddress } from "@/lib/site";
 
 const featuredDishes = restaurant.menu
   .flatMap((section) => section.items)
@@ -39,13 +41,10 @@ export default function HomePage() {
           View the menu
           <ArrowRightIcon aria-hidden="true" size={20} weight="bold" />
         </ButtonLink>
-        <ButtonLink
-          href={`tel:${restaurant.phoneHref}`}
-          variant="outline-light"
-        >
+        <DemoNoticeButton className={buttonClasses("outline-light")}>
           <PhoneIcon aria-hidden="true" size={20} />
           Call us
-        </ButtonLink>
+        </DemoNoticeButton>
       </PageHero>
 
       <Section labelledBy="intro-heading">
@@ -132,10 +131,10 @@ export default function HomePage() {
               lead={restaurant.hoursNote}
             />
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href={directionsUrl} variant="primary">
+              <DemoNoticeButton className={buttonClasses("primary")}>
                 <MapPinIcon aria-hidden="true" size={20} />
                 Get directions
-              </ButtonLink>
+              </DemoNoticeButton>
               <ButtonLink href="/visit" variant="outline">
                 Parking &amp; details
               </ButtonLink>
@@ -156,12 +155,9 @@ export default function HomePage() {
             <p className="mt-6 border-t border-border pt-4">
               <span className="font-semibold">{fullAddress}</span>
               <br />
-              <a
-                href={`tel:${restaurant.phoneHref}`}
-                className="text-accent underline-offset-4 hover:underline"
-              >
+              <DemoNoticeButton className="text-accent underline-offset-4 hover:underline">
                 {restaurant.phone}
-              </a>
+              </DemoNoticeButton>
             </p>
           </div>
         </div>

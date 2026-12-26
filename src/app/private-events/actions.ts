@@ -56,7 +56,7 @@ function inquirySchema(today: string) {
  * Validates an event inquiry. In the demo site nothing is stored or sent
  * (docs/adr/0002-no-reservations-ordering-or-form-delivery.md).
  *
- * To deliver inquiries for a real restaurant, send the validated `data`
+ * To deliver inquiries for a real restaurant, send the validated data
  * by email (e.g. with Resend) where marked below. Then add rate limiting,
  * since this action is a public endpoint.
  */
@@ -88,16 +88,9 @@ export async function submitInquiry(
     return { status: "error", fieldErrors, values };
   }
 
-  const data = result.data;
-
   // Demo only: a short pause so the "Sending…" state is visible.
   await new Promise((resolve) => setTimeout(resolve, 700));
-  // Real delivery goes here, e.g. await sendInquiryEmail(data).
+  // Real delivery goes here, e.g. await sendInquiryEmail(result.data).
 
-  return {
-    status: "success",
-    fieldErrors: {},
-    values: {},
-    submittedName: data.name.split(" ")[0],
-  };
+  return { status: "success", fieldErrors: {}, values };
 }

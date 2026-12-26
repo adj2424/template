@@ -18,9 +18,8 @@ export type InquiryField = (typeof inquiryFields)[number];
 export type InquiryState = {
   status: "idle" | "error" | "success";
   fieldErrors: Partial<Record<InquiryField, string>>;
-  /** Echoed back on error so the guest doesn't lose what they typed. */
+  /** Echoed back after a submit so the guest doesn't lose what they typed. */
   values: Partial<Record<InquiryField, string>>;
-  submittedName?: string;
 };
 
 export const initialInquiryState: InquiryState = {

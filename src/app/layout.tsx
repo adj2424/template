@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { CSSProperties } from "react";
 import { Karla, Playfair_Display } from "next/font/google";
-import { DemoNotice } from "@/components/DemoNotice";
+import { DemoNoticeProvider } from "@/components/DemoNotice";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { restaurant } from "@/content/restaurant";
@@ -79,12 +79,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to main content
         </a>
-        <SiteHeader />
-        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
-          {children}
-        </main>
-        <SiteFooter />
-        <DemoNotice />
+        <DemoNoticeProvider
+          restaurantName={restaurant.name}
+          credit={restaurant.demoCredit}
+        >
+          <SiteHeader />
+          <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+            {children}
+          </main>
+          <SiteFooter />
+        </DemoNoticeProvider>
       </body>
     </html>
   );

@@ -2,6 +2,7 @@ import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import { UsersIcon } from "@phosphor-icons/react/dist/ssr/Users";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { DemoNoticeButton } from "@/components/DemoNotice";
 import { EventInquiryForm } from "@/components/EventInquiryForm";
 import { PageHero } from "@/components/PageHero";
 import { Section, SectionHeading } from "@/components/Section";
@@ -111,12 +112,9 @@ export default function PrivateEventsPage() {
             />
             <p className="mt-6 text-muted-foreground">
               Prefer to talk it through? Call{" "}
-              <a
-                href={`tel:${restaurant.phoneHref}`}
-                className="font-semibold text-accent underline-offset-4 hover:underline"
-              >
+              <DemoNoticeButton className="font-semibold text-accent underline-offset-4 hover:underline">
                 {restaurant.phone}
-              </a>
+              </DemoNoticeButton>
               .
             </p>
           </div>

@@ -95,8 +95,10 @@ export type BrandColors = {
 export type DemoCredit = {
   /** Who designed and built the demo site. */
   name: string;
-  /** Where prospects can reach them (mailto:, https:, tel:). */
+  /** Their website (https:). */
   href: string;
+  /** Where to reach them, shown in the demo notice. */
+  email: string;
 };
 
 export type Restaurant = {
@@ -115,11 +117,11 @@ export type Restaurant = {
     postalCode: string;
     country: string;
   };
-  /** What to search for on Google Maps (embed + directions link). */
+  /** What to search for on Google Maps (map embed). */
   mapQuery: string;
   /** Display format, e.g. "(503) 555-0142". */
   phone: string;
-  /** E.164 format for tel: links, e.g. "+15035550142". */
+  /** E.164 format for structured data, e.g. "+15035550142". */
   phoneHref: string;
   email: string;
   hours: OpeningHours[];
@@ -148,7 +150,5 @@ export type Restaurant = {
     maxGuests: number;
   };
   colors: BrandColors;
-  /** Bar at the bottom of the screen on every page. Remove it when the site goes live for a real client. */
-  demoNotice?: string;
   demoCredit: DemoCredit;
 };

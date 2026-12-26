@@ -1,4 +1,3 @@
-import { PhoneIcon } from "@phosphor-icons/react/dist/ssr/Phone";
 import Link from "next/link";
 import { restaurant } from "@/content/restaurant";
 import { navItems } from "@/lib/site";
@@ -22,19 +21,7 @@ export function SiteHeader() {
           <NavLinks items={navItems} />
         </nav>
 
-        <a
-          href={`tel:${restaurant.phoneHref}`}
-          className="hidden min-h-11 items-center gap-2 rounded-full bg-primary px-5 font-semibold text-on-primary transition-colors duration-200 hover:bg-primary/90 lg:inline-flex"
-        >
-          <PhoneIcon aria-hidden="true" size={18} />
-          {restaurant.phone}
-        </a>
-
-        <MobileNav
-          items={navItems}
-          phone={restaurant.phone}
-          phoneHref={restaurant.phoneHref}
-        />
+        <MobileNav items={navItems} phone={restaurant.phone} />
       </Container>
     </header>
   );
